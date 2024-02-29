@@ -15,7 +15,7 @@ document.querySelector('#std_name').innerHTML = `<strong>${std_name}</strong>`
 //Then: comes everything else
 // TODO
 
-// Functions and classes
+//Classes
 class Cube {
     constructor(){
         this.vertices = [
@@ -69,6 +69,36 @@ class Cube {
     face(a, b, c , d){
         this.indices.push(a, b, c)
         this.indices.push(a, c, d)
+    }
+}
+
+class Cone {
+    constructor(r = .9, nPoints = 36, length = .9) {
+        this.vertices = []
+        this.v_out = []
+        let inc_theta =  2 * Math.PI / nPoints;
+        for (let i = 0; i < nPoints; i++) {
+            let theta = i * inc_theta;
+
+            let x = r  * Math.cos(theta)
+            let y = r * Math.sin(theta)
+            let z = 0
+
+            this.vertices.push(x, y, z);
+        }
+
+        for(let i = 1; i < (this.vertices.length -3) / 3; i++)
+        {
+            this.v_out.push(this.vertices[0],this.vertices[1] , this.vertices[2]);
+            this.v_out.push(this.vertices[3*i], this.vertices[(3*i) + 1], this.vertices[(3*i) + 2]);
+            this.v_out.push(this.vertices[6*i], this.vertices[(6*i) + 1], this.vertices[(6*i) + 2]);
+        }
+
+
+        this.c_out = []
+        for(let i = 0; i < this.v_out.length / 3; i++){
+            this.c_out.push(0, 1 ,0);
+        }
     }
 }
 
@@ -241,4 +271,4 @@ export function displaySphere() {
 
 //main
 //displayCube();
-displaySphere()
+//displaySphere()
