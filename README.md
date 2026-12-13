@@ -7,7 +7,7 @@ Hand-built 3D shapes rendered with plain WebGL2 and GLSL shaders, with no graphi
 - Builds three 3D shapes from scratch as JavaScript classes that generate their own vertices, faces and colors:
   - `Parallelepiped`: a skewed box with per-face colors
   - `Cone`: a cone assembled from a configurable number of triangles
-  - `Sphere`: a sphere generated from latitude and longitude rings
+  - `Sphere`: a point sphere generated from spherical coordinates
 - Compiles vertex and fragment shaders and feeds the geometry to the GPU through buffers.
 - Applies rotation and other transforms with a 4x4 matrix uniform (`transformBy`) in the vertex shader.
 - Animates the shapes and exposes controls (rotation axis, angle, cone axis) through a [dat.GUI](https://github.com/dataarts/dat.gui) panel.
@@ -25,7 +25,7 @@ npm install
 npm start
 ```
 
-Then open the local address that webpack-dev-server prints. `main.js` calls `displayParallelepiped()` and `displayCone()` at the bottom; uncomment `displaySphere()` to see the sphere.
+Then open the local address that webpack-dev-server prints. `main.js` calls `displayParallelepiped()` and `displayCone()` at the bottom; uncomment `displaySphere()` to try the sphere.
 
 ## Layout
 
