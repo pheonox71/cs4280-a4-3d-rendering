@@ -1,55 +1,37 @@
-# Starter Project
-A starter web project powered by webpack
+# 3D Rendering in Raw WebGL2
 
-## Instructions
-After you clone or download this repository from GitHub, run the following to install required NPM packages. You only need to do this once.
+Hand-built 3D shapes rendered with plain WebGL2 and GLSL shaders, with no graphics library doing the work. Made for **CS 4280 – Computer Graphics** at Weber State University (Spring 2024).
+
+## What it does
+
+- Builds three 3D shapes from scratch as JavaScript classes that generate their own vertices, faces and colors:
+  - `Parallelepiped`: a skewed box with per-face colors
+  - `Cone`: a cone assembled from a configurable number of triangles
+  - `Sphere`: a sphere generated from latitude and longitude rings
+- Compiles vertex and fragment shaders and feeds the geometry to the GPU through buffers.
+- Applies rotation and other transforms with a 4x4 matrix uniform (`transformBy`) in the vertex shader.
+- Animates the shapes and exposes controls (rotation axis, angle, cone axis) through a [dat.GUI](https://github.com/dataarts/dat.gui) panel.
+
+## Tech
+
+JavaScript (ES modules), WebGL2, GLSL ES 3.00, dat.GUI, webpack 4
+
+## Run it
+
+The build tooling dates from 2020 (webpack 4, node-sass 4), so an older Node.js release (12 to 14) works best.
 
 ```bash
 npm install
-```
-
-Run the following to start the local development server:
-
-```bash
 npm start
 ```
 
-Visit http://localhost:8080/ in your browser (Chrome and/or Firefox are recommended) to view your site. With the development server running, any change you make is compiled and seen automatically in the browser.
+Then open the local address that webpack-dev-server prints. `main.js` calls `displayParallelepiped()` and `displayCone()` at the bottom; uncomment `displaySphere()` to see the sphere.
 
-**NOTE**: All your HTML/CSS/Javascript code should go into the correct folders/files under the `src` folder and not under `dist` folder. 
+## Layout
 
-When you are done with development and ready to deploy your application, run the following command:
-project from `src` to `dist`:
+- `src/javascripts/main.js`: shape classes, shaders, and display and animation functions
+- `src/javascripts/webgl_helper.js`: small WebGL setup helper from the course starter project
 
-```bash
-npm run deploy
-```
+## Credits
 
-This command will compile your application into the `dist` folder. It's the contents of this folder that you upload to the weber server for final deployment.
-
-## Troubleshooting
-If you have issues installing this tool, please follow these instructions:
-
-### Mac
-```bash
-npm install -g n
-n 12.20.0
-sudo npm install
-```
-Please, verify that you have the original package.json file.
-
-Reference link: https://stackoverflow.com/questions/47008159/how-to-downgrade-node-version
-
-### Windows
-First, let's install nvm-windows: https://github.com/coreybutler/nvm-windows
-
-```bash
-nvm install 12.20.0
-nvm use 12.20.0
-npm install -g yarn
-npm install
-```
-Please, verify that you have the original package.json file. If you are still having issues, please remove node_modules/ and packages-lock.json
-
-# Acknowledgement
-This project is originally based from Prof. PhD. Abdulmalek Al-Gahmi [CS 4280 Computer Graphics Course](https://github.com/WSU-FALL-2020/cs4280-inclass)
+Built on the course's webpack starter project (MIT license, see `LICENSE`). The shape classes, shaders, transforms and animation in `main.js` are my own work.
